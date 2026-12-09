@@ -1,10 +1,33 @@
-/01_SOURCE_CODE/foodorder/vendor/
-/01_SOURCE_CODE/foodorder/.env
-/01_SOURCE_CODE/foodorder/writable/cache/*
-!/01_SOURCE_CODE/foodorder/writable/cache/.gitkeep
-/01_SOURCE_CODE/foodorder/writable/logs/*
-!/01_SOURCE_CODE/foodorder/writable/logs/.gitkeep
-/01_SOURCE_CODE/foodorder/writable/session/*
-!/01_SOURCE_CODE/foodorder/writable/session/.gitkeep
-/01_SOURCE_CODE/foodorder/writable/uploads/*
-!/01_SOURCE_CODE/foodorder/writable/uploads/.gitkeep
+# Dependencies
+vendor/
+node_modules/
+
+# Environment files
+.env
+01_SOURCE_CODE/learnhub/.env
+
+# CodeIgniter writable runtime data
+01_SOURCE_CODE/learnhub/writable/cache/*
+!01_SOURCE_CODE/learnhub/writable/cache/index.html
+01_SOURCE_CODE/learnhub/writable/debugbar/*
+!01_SOURCE_CODE/learnhub/writable/debugbar/.htaccess
+01_SOURCE_CODE/learnhub/writable/logs/*
+!01_SOURCE_CODE/learnhub/writable/logs/index.html
+01_SOURCE_CODE/learnhub/writable/session/*
+!01_SOURCE_CODE/learnhub/writable/session/index.html
+01_SOURCE_CODE/learnhub/writable/uploads/submissions/*
+!01_SOURCE_CODE/learnhub/writable/uploads/submissions/.gitkeep
+01_SOURCE_CODE/learnhub/writable/uploads/materials/*
+!01_SOURCE_CODE/learnhub/writable/uploads/materials/.gitkeep
+
+# Build / test artifacts
+.phpunit.result.cache
+build/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Keep vendored frontend assets (Bootstrap, Icons, Chart.js)
+!01_SOURCE_CODE/learnhub/public/assets/vendor/
+!01_SOURCE_CODE/learnhub/public/assets/vendor/**

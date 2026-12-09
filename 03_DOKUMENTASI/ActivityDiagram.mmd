@@ -1,0 +1,24 @@
+flowchart TD
+    Start([Mulai]) --> Login[Pengguna Login + Validasi CSRF & Bcrypt]
+    Login --> CheckActive{Akun Aktif?}
+    CheckActive -- Tidak --> Reject[Tampilkan Pesan Error & Tolak Sesi] --> Start
+    CheckActive -- Ya --> CheckRole{Cek Peran RBAC}
+
+    CheckRole -- Admin --> A1[Kelola Pengguna & Mata Kuliah]
+    A1 --> A2[Monitoring Kelas & Log Aktivitas]
+    A2 --> A3[Export Laporan PDF / Excel / CSV] --> End([Selesai])
+
+    CheckRole -- Dosen --> D1[Buka Kelas yang Diampu]
+    D1 --> D2[Upload Materi Aman / Buat Tugas & Deadline]
+    D2 --> D3[Tinjau Pengumpulan Mahasiswa]
+    D3 --> D4[Input Nilai 0-100 & Feedback]
+    D4 --> D5[Cetak Rekap Nilai / CSV] --> End
+
+    CheckRole -- Mahasiswa --> M1[Gabung Kelas via Kode / Katalog]
+    M1 --> M2[Akses & Unduh Materi Pembelajaran]
+    M2 --> M3[Unggah Berkas / Catatan Jawaban Tugas]
+    M3 --> LateCheck{Melewati Tenggat?}
+    LateCheck -- Ya --> MarkLate[Simpan Status Terlambat]
+    LateCheck -- Tidak --> MarkOnTime[Simpan Status Tepat Waktu]
+    MarkLate --> M4[Pantau Nilai & Feedback Dosen]
+    MarkOnTime --> M4 --> End

@@ -1,0 +1,45 @@
+flowchart LR
+    Admin([Administrator])
+    Dosen([Dosen Pengampu])
+    Mhs([Mahasiswa])
+
+    subgraph LEARNHUB["Sistem LMS LEARNHUB"]
+        UC_Auth((Login / Logout & Profil))
+        UC_Reg((Registrasi Akun Mahasiswa))
+
+        UC_AdminDash((Dashboard KPI & Grafik))
+        UC_AdminUser((CRUD Pengguna & Aktivasi))
+        UC_AdminCourse((CRUD Mata Kuliah & Pengampu))
+        UC_AdminReport((Monitoring & Export PDF/Excel/CSV))
+
+        UC_DosenDash((Dashboard Kelas Diampu))
+        UC_DosenMat((CRUD & Upload Materi Aman))
+        UC_DosenTask((CRUD Tugas & Tenggat))
+        UC_DosenGrade((Penilaian 0-100 & Feedback))
+        UC_DosenGB((Rekap Nilai Kelas & CSV))
+
+        UC_MhsJoin((Gabung Kelas via Kode / Katalog))
+        UC_MhsMat((Akses & Unduh Materi Aman))
+        UC_MhsSub((Kumpul Tugas & Deteksi Terlambat))
+        UC_MhsGrade((Lihat Transkrip Nilai & Feedback))
+    end
+
+    Admin --> UC_Auth
+    Admin --> UC_AdminDash
+    Admin --> UC_AdminUser
+    Admin --> UC_AdminCourse
+    Admin --> UC_AdminReport
+
+    Dosen --> UC_Auth
+    Dosen --> UC_DosenDash
+    Dosen --> UC_DosenMat
+    Dosen --> UC_DosenTask
+    Dosen --> UC_DosenGrade
+    Dosen --> UC_DosenGB
+
+    Mhs --> UC_Reg
+    Mhs --> UC_Auth
+    Mhs --> UC_MhsJoin
+    Mhs --> UC_MhsMat
+    Mhs --> UC_MhsSub
+    Mhs --> UC_MhsGrade

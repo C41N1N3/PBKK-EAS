@@ -1,0 +1,214 @@
+:root {
+  --lh-primary: #4f46e5;
+  --lh-primary-hover: #4338ca;
+  --lh-accent: #d97706;
+  --lh-sidebar-bg: #0f172a;
+  --lh-sidebar-text: #cbd5e1;
+  --lh-sidebar-active: rgba(99, 102, 241, 0.22);
+  --lh-bg: #f8fafc;
+  --lh-surface: #ffffff;
+  --lh-border: #e2e8f0;
+  --lh-text: #0f172a;
+  --lh-muted: #475569;
+  --lh-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+[data-bs-theme="dark"] {
+  --lh-primary: #818cf8;
+  --lh-primary-hover: #6366f1;
+  --lh-accent: #f59e0b;
+  --lh-sidebar-bg: #090d16;
+  --lh-sidebar-text: #cbd5e1;
+  --lh-sidebar-active: rgba(129, 140, 248, 0.22);
+  --lh-bg: #0b1120;
+  --lh-surface: #111827;
+  --lh-border: #1f2937;
+  --lh-text: #f8fafc;
+  --lh-muted: #94a3b8;
+  --lh-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background-color: var(--lh-bg);
+  color: var(--lh-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.lh-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.lh-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: var(--lh-sidebar-bg);
+  color: var(--lh-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1030;
+}
+
+.lh-brand {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.lh-brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.lh-nav {
+  padding: 1rem 0.75rem;
+  flex: 1;
+}
+
+.lh-nav-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  padding: 0.6rem 0.75rem 0.35rem;
+  font-weight: 700;
+}
+
+.lh-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: 0.55rem;
+  color: var(--lh-sidebar-text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lh-nav-link:hover,
+.lh-nav-link.active {
+  background-color: var(--lh-sidebar-active);
+  color: #ffffff;
+}
+
+.lh-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lh-topbar {
+  background-color: var(--lh-surface);
+  border-bottom: 1px solid var(--lh-border);
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.lh-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.lh-card {
+  background-color: var(--lh-surface);
+  border: 1px solid var(--lh-border);
+  border-radius: 0.85rem;
+  box-shadow: var(--lh-shadow);
+}
+
+.lh-kpi-card {
+  background-color: var(--lh-surface);
+  border: 1px solid var(--lh-border);
+  border-radius: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--lh-shadow);
+  height: 100%;
+}
+
+.lh-kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.lh-hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+  color: #ffffff;
+  border-radius: 1.2rem;
+  padding: 3rem 2.5rem;
+}
+
+.btn-lh-primary {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-lh-primary:hover {
+  background-color: #4338ca;
+  border-color: #4338ca;
+  color: #ffffff;
+}
+
+.table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lh-muted);
+  border-bottom-width: 1px;
+}
+
+.badge-role-admin { background-color: #4f46e5; color: #ffffff; }
+.badge-role-dosen { background-color: #0f766e; color: #ffffff; }
+.badge-role-mahasiswa { background-color: #b45309; color: #ffffff; }
+
+@media (max-width: 991.98px) {
+  .lh-sidebar {
+    position: fixed;
+    left: -270px;
+    transition: left 0.2s ease;
+  }
+  .lh-sidebar.open {
+    left: 0;
+  }
+  .lh-content {
+    padding: 1rem;
+  }
+  .lh-hero {
+    padding: 2rem 1.25rem;
+  }
+}

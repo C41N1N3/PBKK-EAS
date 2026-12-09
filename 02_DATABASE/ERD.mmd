@@ -1,0 +1,105 @@
+erDiagram
+    ROLES ||--o{ USERS : "memiliki"
+    USERS ||--o{ COURSES : "mengampu (instructor_id)"
+    COURSES ||--o{ COURSE_ENROLLMENTS : "diikuti"
+    USERS ||--o{ COURSE_ENROLLMENTS : "mendaftar (student_id)"
+    COURSES ||--o{ MATERIALS : "memiliki"
+    USERS ||--o{ MATERIALS : "mengunggah (uploaded_by)"
+    COURSES ||--o{ ASSIGNMENTS : "memiliki"
+    USERS ||--o{ ASSIGNMENTS : "membuat (created_by)"
+    ASSIGNMENTS ||--o{ SUBMISSIONS : "menerima"
+    USERS ||--o{ SUBMISSIONS : "mengumpulkan (student_id)"
+    SUBMISSIONS ||--o| GRADES : "dinilai"
+    USERS ||--o{ GRADES : "memberi_nilai (graded_by)"
+    COURSES ||--o{ ANNOUNCEMENTS : "memiliki"
+    USERS ||--o{ ANNOUNCEMENTS : "menulis (author_id)"
+    USERS ||--o{ ACTIVITY_LOGS : "mencatat"
+
+    ROLES {
+        int id PK
+        varchar name UK
+        varchar label
+        varchar description
+    }
+    USERS {
+        int id PK
+        int role_id FK
+        varchar name
+        varchar email UK
+        varchar identifier_code
+        varchar password_hash
+        tinyint is_active
+        datetime last_login_at
+    }
+    COURSES {
+        int id PK
+        varchar code UK
+        varchar title
+        varchar semester
+        tinyint credits
+        varchar enrollment_key UK
+        int instructor_id FK
+        enum status
+    }
+    COURSE_ENROLLMENTS {
+        int id PK
+        int course_id FK
+        int student_id FK
+        enum status
+        datetime enrolled_at
+    }
+    MATERIALS {
+        int id PK
+        int course_id FK
+        int uploaded_by FK
+        varchar title
+        tinyint week_number
+        enum type
+        varchar file_path
+        varchar external_url
+    }
+    ASSIGNMENTS {
+        int id PK
+        int course_id FK
+        int created_by FK
+        varchar title
+        text instructions
+        datetime due_date
+        int max_score
+        tinyint allow_late
+    }
+    SUBMISSIONS {
+        int id PK
+        int assignment_id FK
+        int student_id FK
+        text answer_text
+        varchar file_path
+        datetime submitted_at
+        tinyint is_late
+        enum status
+    }
+    GRADES {
+        int id PK
+        int submission_id FK
+        int graded_by FK
+        decimal score
+        text feedback
+        datetime graded_at
+    }
+    ANNOUNCEMENTS {
+        int id PK
+        int course_id FK
+        int author_id FK
+        varchar title
+        text content
+        tinyint is_pinned
+    }
+    ACTIVITY_LOGS {
+        int id PK
+        int user_id FK
+        varchar action
+        varchar entity_type
+        int entity_id
+        varchar description
+        varchar ip_address
+    }
