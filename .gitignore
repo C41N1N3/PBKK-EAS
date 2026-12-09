@@ -1,0 +1,10 @@
+/01_SOURCE_CODE/foodorder/vendor/
+/01_SOURCE_CODE/foodorder/.env
+/01_SOURCE_CODE/foodorder/writable/cache/*
+!/01_SOURCE_CODE/foodorder/writable/cache/.gitkeep
+/01_SOURCE_CODE/foodorder/writable/logs/*
+!/01_SOURCE_CODE/foodorder/writable/logs/.gitkeep
+/01_SOURCE_CODE/foodorder/writable/session/*
+!/01_SOURCE_CODE/foodorder/writable/session/.gitkeep
+/01_SOURCE_CODE/foodorder/writable/uploads/*
+!/01_SOURCE_CODE/foodorder/writable/uploads/.gitkeep
